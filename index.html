@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hines Integrative Health | Psychiatric Care in Idaho</title>
-  <meta name="description" content="Cash-pay psychiatric medication management and integrative mental health care with Hines Integrative Health. Coming soon.">
+  <title>Hines Integrative Health | Psychiatric Care in the Pacific Northwest</title>
+  <meta name="description" content="Cash-pay psychiatric medication management and integrative mental health care with Hines Integrative Health. Serving the Pacific Northwest. Coming soon.">
+  <link rel="icon" href="assets/hinesintegrativehealth.svg" type="image/svg+xml">
   <style>
     :root {
       --primary: #2c5f4f;
@@ -22,7 +23,7 @@
     }
     header {
       background: white;
-      padding: 1.25rem 2rem;
+      padding: 1rem 2rem;
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
       position: sticky;
       top: 0;
@@ -38,21 +39,64 @@
       justify-content: space-between;
       align-items: center;
     }
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 700;
-      color: var(--primary);
-      text-decoration: none;
+    .logo img {
+      height: 100px;          /* ~30-35% smaller than 144px */
+      width: auto;
+      display: block;
     }
-    .nav-links a {
-      margin-left: 1.75rem;
+    /* Ellipsis menu */
+    .menu-wrapper {
+      position: relative;
+    }
+    .menu-btn {
+      background: none;
+      border: none;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      color: var(--primary);
+      padding: 0.4rem 0.7rem;
+      border-radius: 4px;
+    }
+    .menu-btn:hover,
+    .menu-btn[aria-expanded="true"] {
+      background: #eef5f2;
+    }
+    .dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 110%;
+      background: white;
+      min-width: 220px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      padding: 0.5rem 0;
+      z-index: 200;
+    }
+    .dropdown.show {
+      display: block;
+    }
+    .dropdown a {
+      display: block;
+      padding: 0.7rem 1.25rem;
       text-decoration: none;
       color: var(--text);
       font-weight: 500;
     }
-    .nav-links a:hover { color: var(--primary); }
+    .dropdown a:hover {
+      background: #f0f7f4;
+      color: var(--primary);
+    }
+    .dropdown .soon {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 400;
+      margin-left: 0.35rem;
+    }
+    /* Hero */
     .hero {
-      padding: 5rem 0 4rem;
+      padding: 4.5rem 0 4rem;
       text-align: center;
     }
     .hero h1 {
@@ -76,7 +120,6 @@
       font-weight: 600;
       font-size: 1rem;
       letter-spacing: 0.03em;
-      margin-top: 0.5rem;
     }
     section {
       padding: 4rem 0;
@@ -115,9 +158,35 @@
       padding: 2.5rem 1rem;
       margin-top: 3rem;
     }
-    @media (max-width: 600px) {
+    .footer-logo {
+      margin-bottom: 1.25rem;
+    }
+    .footer-logo img {
+      height: 70px;
+      width: auto;
+      opacity: 0.9;
+    }
+    .footer-links {
+      margin: 1.25rem 0 1.5rem;
+    }
+    .footer-links a {
+      color: #a8d5c4;
+      text-decoration: none;
+      margin: 0 0.9rem;
+      font-size: 0.95rem;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 700px) {
+      .logo img {
+        height: 72px;
+      }
+      .footer-logo img {
+        height: 55px;
+      }
       .hero h1 { font-size: 2rem; }
-      .nav-links { display: none; }
+      header { padding: 0.8rem 1.2rem; }
     }
   </style>
 </head>
@@ -125,12 +194,26 @@
 
   <header>
     <div class="container">
-      <nav>
-        <a href="/" class="logo">Hines Integrative Health</a>
-        <div class="nav-links">
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a href="#fees">Fees</a>
+      <nav aria-label="Main navigation">
+        <a href="/" class="logo">
+          <img src="assets/hinesintegrativehealth.jpg" 
+               alt="Hines Integrative Health – Psychiatric Care in the Pacific Northwest" 
+               width="220" height="100">
+        </a>
+
+        <div class="menu-wrapper">
+          <button class="menu-btn" 
+                  id="menuBtn" 
+                  aria-label="Open menu" 
+                  aria-expanded="false" 
+                  aria-controls="mainMenu">
+            ⋮
+          </button>
+          <div class="dropdown" id="mainMenu" role="menu">
+            <a href="#" role="menuitem">Patient Portal <span class="soon">Coming soon</span></a>
+            <a href="#" role="menuitem">New Patient <span class="soon">Coming soon</span></a>
+            <a href="#" role="menuitem">Contact Us <span class="soon">Coming soon</span></a>
+          </div>
         </div>
       </nav>
     </div>
@@ -190,6 +273,16 @@
 
   <footer>
     <div class="container">
+      <div class="footer-logo">
+        <img src="assets/hinesintegrativehealth.svg" 
+             alt="Hines Integrative Health" 
+             width="160" height="70">
+      </div>
+      <div class="footer-links">
+        <a href="#">Patient Portal</a>
+        <a href="#">New Patient</a>
+        <a href="#">Contact Us</a>
+      </div>
       <p>&copy; 2026 Hines Integrative Health. All rights reserved.</p>
       <p style="margin-top: 0.5rem; font-size: 0.9rem;">
         Psychiatric Mental Health Nurse Practitioner | Pacific Northwest
@@ -199,6 +292,23 @@
       </p>
     </div>
   </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mainMenu = document.getElementById('mainMenu');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = mainMenu.classList.toggle('show');
+      menuBtn.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!menuBtn.contains(e.target) && !mainMenu.contains(e.target)) {
+        mainMenu.classList.remove('show');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
 
 </body>
 </html>
