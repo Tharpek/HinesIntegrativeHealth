@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule a Visit | Hines Integrative Health</title>
+  <meta name="description" content="Schedule a new patient or follow-up psychiatric appointment with Hines Integrative Health. Cash-pay care in the Pacific Northwest.">
+  <link rel="icon" href="assets/hinesintegrativehealth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="header-placeholder"></div>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <h1>Schedule a Visit</h1>
+        <p>Choose the appointment type that matches your needs, then select an available time below.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="guidance">
+        <div class="card">
+          <h2>New Patients</h2>
+          <p>Comprehensive initial evaluation.</p>
+          <ul>
+            <li>Visit length: <strong>60 minutes</strong></li>
+            <li>Paperwork will be required before or at the visit</li>
+            <li>Please arrive a few minutes early</li>
+            <li>Select a “New Patient” visit type in the calendar</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h2>Existing Patients</h2>
+          <p>Follow-up medication management or check-in.</p>
+          <ul>
+            <li>Visit length: <strong>20–25 minutes</strong></li>
+            <li>Please choose a “Follow-up” or “Established Patient” visit type</li>
+            <li>Have any recent changes or questions ready to discuss</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="calendar-section">
+        <h2>Select a Date & Time</h2>
+        <div class="embed-wrapper">
+          <iframe 
+            width="100%" 
+            height="1000" 
+            src="https://ehr.charmtracker.com/publicCal.sas?method=getCal&digest=58f974685c610522cd5ef77f1bfb3dd7c9c1c213a0151d2c2def54c1338a72024b5cb98c3566431f7a2181cc476d6a181fd5a498e982bdad" 
+            style="overflow:hidden; border:none;" 
+            title="Hines Integrative Health Appointment Calendar">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
