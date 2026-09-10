@@ -211,8 +211,39 @@ h2 {
   text-decoration: underline;
 }
 
+/* Legal text block extensions */
+.footer-legal {
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #a4bfae; /* A slightly softer, clear teal-gray to balance legibility */
+  max-width: 900px;
+  margin: 1.25rem auto 0;
+  text-align: justify;
+  opacity: 0.9;
+}
+
+.footer-legal strong {
+  color: #ffffff; /* Pop headers to full clarity */
+}
+
+.footer-legal a {
+  color: #a8d5c4;
+  text-decoration: underline;
+}
+
+.footer-legal a:hover {
+  color: #ffffff;
+}
+
+.crisis-warning {
+  border-left: 3px solid var(--primary-light); /* Native accent line for prompt recognition */
+  padding-left: 12px;
+  text-align: left;
+}
+
 .copyright {
   font-size: 0.9rem;
+  margin-top: 2.5rem; /* Pushes copyright cleanly below your new texts */
   margin-bottom: 0.3rem;
 }
 
@@ -220,6 +251,7 @@ h2 {
   font-size: 0.85rem;
   opacity: 0.8;
 }
+
 
 /* ========== Page-specific helpers ========== */
 .page-header {
