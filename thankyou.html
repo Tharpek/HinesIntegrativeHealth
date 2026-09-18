@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<script>
+  // Checks if the conversion has already been tracked in this browsing session
+  if (!sessionStorage.getItem('conversion_tracked')) {
+    
+    /* -----------------------------------------------------------
+       PLACE YOUR ACTUAL GOOGLE ADS CONVERSION TAG CODE HERE
+       Example:
+       gtag('event', 'conversion', { 'send_to': 'AW-XXXXXXX/YYYY' });
+       ----------------------------------------------------------- */
+
+    // Marks this session as tracked so refreshes or bookmarks are ignored
+    sessionStorage.setItem('conversion_tracked', 'true');
+    console.log('Google Ads conversion tracked successfully.');
+  } else {
+    console.log('Duplicate view detected. Google Ads tracking skipped.');
+  }
+</script>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CRITICAL: Prevents Google/Bing from indexing this page -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Appointment Requested | Hines Integrative Health</title>
+
+    <!-- Link to your shared styles file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Restored to raw placeholders so script.js handles injection exactly like your home page -->
+    <div id="header-placeholder"></div>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+
+                <div class="thank-you-wrapper">
+                    <div class="success-icon">✓</div>
+
+                    <h1>Thank You for Scheduling</h1>
+                    <p style="margin-bottom: 2rem;">
+                        Your appointment request has been successfully submitted to our office team.
+                    </p>
+
+                    <div class="card">
+                        <p style="color: var(--text); font-size: 1.05rem;">
+                            Please check your email inbox for a message confirming your requested details.
+                        </p>
+
+                        <div class="info-highlight">
+                            <p><strong>First-Time Appointment?</strong><br>
+                                You will shortly receive a separate secure email containing intake portal setup links
+                                and essential health documents required to be completed before your session.</p>
+                        </div>
+
+                        <a href="index.html" class="btn">Return to Home</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Restored to raw placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Runs your layout script to insert header/footer contents natively -->
+    <script src="script.js"></script>
+</body>
+
+</html>
