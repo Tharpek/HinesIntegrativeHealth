@@ -44,3 +44,34 @@ async function loadPartials() {
 
 // Run when the DOM is ready
 document.addEventListener('DOMContentLoaded', loadPartials);
+
+/* =========================================================================
+   Hines Integrative Health - Calendar Unhide & Conversion Tracker
+   ========================================================================= */
+document.addEventListener('DOMContentLoaded', function() {
+  const revealBtn = document.getElementById('reveal-calendar-btn');
+  const gatewayBox = document.getElementById('calendar-gateway-box');
+  const calendarEmbed = document.getElementById('live-calendar-embed');
+
+  if (revealBtn && gatewayBox && calendarEmbed) {
+    revealBtn.addEventListener('click', function() {
+      
+      console.log('High-intent user clicked to view the booking calendar.');
+
+      /* =================================================================
+         GOOGLE ADS CONVERSION CODE GOES HERE
+         Example: 
+         gtag('event', 'conversion', { 'send_to': 'AW-XXXXXX/YYYYY' });
+         ================================================================= */
+
+      // 1. Hide the pre-screening button box completely
+      gatewayBox.style.display = 'none';
+      
+      // 2. Unhide your live Charm EHR widget smoothly on the page layout
+      calendarEmbed.style.display = 'block';
+      
+      // 3. Smooth scroll down slightly to focus on the newly opened calendar frame
+      calendarEmbed.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+});
