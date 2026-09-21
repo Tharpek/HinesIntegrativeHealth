@@ -1,6 +1,6 @@
-/* ========================================
-   Hines Integrative Health - Shared Styles
-   ======================================== */
+/* ==========================================================================
+   Hines Integrative Health - Core Consolidated Stylesheet
+   ========================================================================== */
 
 :root {
   --primary: #2c5f4f;
@@ -29,13 +29,71 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* 🌟 NATIVE ALIGNMENT CORE */
 .container {
   max-width: 1120px;
-  margin: 0 auto;
+  margin: 0 auto !important; /* Force browser to balance horizontal spacing */
   padding: 0 1.5rem;
+  width: 100%;
 }
 
-/* ========== Header ========== */
+/* ========== Typography & Buttons ========== */
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+h2 {
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 0.9rem 1.9rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+}
+
+.btn-secondary:hover {
+  background: var(--primary);
+  color: white;
+}
+
+/* ========== Shared Presentation Cards ========== */
+.card {
+  background: var(--white);
+  padding: 2.25rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: all 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ========== Header component markup ========== */
 .site-header {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
@@ -84,117 +142,104 @@ body {
   border-radius: 8px;
 }
 
-.nav-portal:hover {
-  background: var(--primary-light);
+/* ========== Native Layout Structural Patterns ========== */
+.hero-section {
+  padding: 5.5rem 0 4.5rem;
+  text-align: center;
 }
 
-/* Hamburger */
-.menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  width: 32px;
-  height: 24px;
-  position: relative;
+.hero-section h1 {
+  font-size: clamp(2.2rem, 5vw, 3.1rem);
+  line-height: 1.15;
+  margin-bottom: 1.25rem;
 }
 
-.menu-toggle span {
-  display: block;
-  width: 100%;
-  height: 2px;
-  background: var(--primary);
-  position: absolute;
-  left: 0;
-  transition: 0.3s;
-}
-
-.menu-toggle span:nth-child(1) {
-  top: 0;
-}
-
-.menu-toggle span:nth-child(2) {
-  top: 11px;
-}
-
-.menu-toggle span:nth-child(3) {
-  top: 22px;
-}
-
-.menu-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: rotate(45deg);
-  top: 11px;
-}
-
-.menu-toggle[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
-}
-
-.menu-toggle[aria-expanded="true"] span:nth-child(3) {
-  transform: rotate(-45deg);
-  top: 11px;
-}
-
-/* ========== Typography & Buttons ========== */
-h1 {
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--primary);
-}
-
-h2 {
-  font-weight: 700;
-  color: var(--primary);
-}
-
-.btn {
-  display: inline-block;
-  background: var(--primary);
-  color: white;
-  padding: 0.9rem 1.9rem;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: 600;
-  transition: all 0.2s;
-}
-
-.btn:hover {
-  background: var(--primary-light);
-  transform: translateY(-1px);
-}
-
-/* ========== Cards ========== */
-.card {
-  background: var(--white);
-  padding: 2rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  transition: all 0.25s ease;
-}
-
-.card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-}
-
-.card h3 {
-  color: var(--primary);
-  margin-bottom: 0.7rem;
-  font-size: 1.25rem;
-}
-
-.card p {
+.hero-section p {
+  font-size: 1.2rem;
   color: var(--muted);
-  font-size: 0.98rem;
+  max-width: 680px;
+  margin: 0 auto 2rem;
 }
 
-/* ========== Footer ========== */
+.hero-cta-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* 🌟 ROBUST HOMEPAGE MODULE SEGMENTS */
+.vertical-content-wrapper {
+  max-width: 760px; /* Constrained column width for high vertical readability */
+  margin: 0 auto;
+  padding: 4rem 0;
+}
+
+.centered-headshot-box {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.centered-headshot-box img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+.left-aligned-body-text {
+  text-align: left;
+}
+
+.left-aligned-body-text p {
+  font-size: 1.05rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+/* Stacked standard service bullets */
+.home-services-stack {
+  margin: 3.5rem 0;
+}
+
+.home-service-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 1.5rem 0;
+}
+
+.home-service-item:last-child {
+  border-bottom: none;
+}
+
+.home-service-item h3 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  margin-bottom: 0.4rem;
+}
+
+.home-service-item p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.text-link-arrow {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.text-link-arrow:hover {
+  text-decoration: underline;
+}
+
+/* ========== Footer Formatting Rules ========== */
 .site-footer {
   background: var(--primary-dark);
   color: #c5d4ce;
   text-align: center;
   padding: 3.5rem 1rem 2.5rem;
-  margin-top: 3rem;
+  margin-top: 5rem;
 }
 
 .footer-logo {
@@ -221,12 +266,10 @@ h2 {
   text-decoration: underline;
 }
 
-/* Legal text block extensions */
 .footer-legal {
   font-size: 0.75rem;
   line-height: 1.5;
   color: #a4bfae;
-  /* A slightly softer, clear teal-gray to balance legibility */
   max-width: 900px;
   margin: 1.25rem auto 0;
   text-align: justify;
@@ -235,7 +278,6 @@ h2 {
 
 .footer-legal strong {
   color: #ffffff;
-  /* Pop headers to full clarity */
 }
 
 .footer-legal a {
@@ -243,13 +285,8 @@ h2 {
   text-decoration: underline;
 }
 
-.footer-legal a:hover {
-  color: #ffffff;
-}
-
 .crisis-warning {
   border-left: 3px solid var(--primary-light);
-  /* Native accent line for prompt recognition */
   padding-left: 12px;
   text-align: left;
 }
@@ -257,309 +294,105 @@ h2 {
 .copyright {
   font-size: 0.9rem;
   margin-top: 2.5rem;
-  /* Pushes copyright cleanly below your new texts */
   margin-bottom: 0.3rem;
 }
 
-.footer-meta {
-  font-size: 0.85rem;
-  opacity: 0.8;
+/* ========== Mobile Overrides ========== */
+@media (max-width: 768px) {
+  .header-inner { height: 75px; }
+  .logo img { height: 55px; }
 }
 
+/* ==========================================================================
+   Restored Subpage Styles (Services, FAQ & Scheduling Layouts)
+   ========================================================================== */
 
-/* ========== Page-specific helpers ========== */
+/* Subpage Header Layout Block */
 .page-header {
-  padding: 4rem 0 2.5rem;
+  padding: 5.5rem 0 3.5rem;
   text-align: center;
+  width: 100%;
 }
 
 .page-header h1 {
-  font-size: clamp(2rem, 4.5vw, 2.6rem);
+  font-size: clamp(2.2rem, 5vw, 2.8rem);
+  line-height: 1.15;
   margin-bottom: 0.75rem;
+  color: var(--primary);
 }
 
 .page-header p {
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   color: var(--muted);
-  max-width: 560px;
+  max-width: 600px;
   margin: 0 auto;
 }
 
-.hero {
-  padding: 5.5rem 0 4.5rem;
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: clamp(2.2rem, 5vw, 3.1rem);
-  line-height: 1.15;
-  margin-bottom: 1.25rem;
-}
-
-.hero p {
-  font-size: 1.2rem;
-  color: var(--muted);
-  max-width: 580px;
-  margin: 0 auto 2rem;
-}
-
-.coming-soon {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-  background: #e8f0ec;
-  padding: 0.4rem 1rem;
-  border-radius: 50px;
-}
-
+/* Services Page Grid Layout */
 .services {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.75rem;
+  gap: 2rem;
+  margin: 2rem 0 4rem;
 }
 
-.about {
-  max-width: 700px;
-  margin: 0 auto;
-  text-align: center;
-}
-
-.about p {
-  color: var(--muted);
-  font-size: 1.1rem;
-}
-
-/* Schedule page */
+/* Scheduling Guidance Card Grid Layout */
 .guidance {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.75rem;
-  margin-bottom: 3rem;
+  gap: 2rem;
+  margin-bottom: 3.5rem;
 }
 
 .guidance .card h2 {
-  font-size: 1.35rem;
-  margin-bottom: 0.6rem;
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
   text-align: left;
+  color: var(--primary);
 }
 
 .guidance .card ul {
-  margin-left: 1.2rem;
+  margin-left: 1.25rem;
   color: var(--muted);
+  line-height: 1.6;
 }
 
 .guidance .card li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.5rem;
 }
 
+/* Calendar Element Box Wrapper */
 .calendar-section {
   background: var(--white);
-  padding: 2rem;
+  padding: 2.5rem 2rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  margin-bottom: 4rem;
+  margin-bottom: 5rem;
+  width: 100%;
 }
 
 .calendar-section h2 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
   text-align: center;
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .embed-wrapper {
   width: 100%;
-  min-height: 1000px;
+  min-height: 800px;
   border-radius: 8px;
   overflow: hidden;
+  border: none;
 }
 
-/* FAQ page */
-.pricing-box {
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 2.25rem;
-  margin-bottom: 3rem;
-  text-align: center;
-}
-
-.pricing-box h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.pricing-box>p {
-  color: var(--muted);
-  margin-bottom: 1.75rem;
-  max-width: 520px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.rate {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: 460px;
-  margin: 0 auto 0.9rem;
-  padding: 1rem 1.35rem;
-  background: #eef5f2;
-  border-radius: 10px;
+/* Coming Soon Ribbon Helper */
+.coming-soon {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--primary-dark);
+  background: #e8f0ec;
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
   font-weight: 500;
-}
-
-.rate span:last-child {
-  font-weight: 700;
-  color: var(--primary);
-  font-size: 1.15rem;
-}
-
-.faq-section h2 {
-  text-align: center;
-  font-size: 1.7rem;
-  margin-bottom: 2rem;
-}
-
-details {
-  background: var(--white);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  margin-bottom: 1rem;
-  overflow: hidden;
-}
-
-summary {
-  padding: 1.25rem 1.5rem;
-  font-weight: 600;
-  font-size: 1.05rem;
-  cursor: pointer;
-  list-style: none;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-summary::-webkit-details-marker {
-  display: none;
-}
-
-summary::after {
-  content: "+";
-  font-size: 1.4rem;
-  color: var(--primary);
-  font-weight: 400;
-}
-
-details[open] summary::after {
-  content: "−";
-}
-
-details[open] summary {
-  border-bottom: 1px solid #e5ebe8;
-}
-
-.faq-content {
-  padding: 1.25rem 1.5rem 1.5rem;
-  color: var(--muted);
-}
-
-.faq-content p+p {
-  margin-top: 0.9rem;
-}
-
-/* ========== Mobile ========== */
-@media (max-width: 768px) {
-  .header-inner {
-    height: 75px;
-  }
-
-  .logo img {
-    height: 55px;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-  .main-nav {
-    display: none;
-    position: absolute;
-    top: 75px;
-    left: 0;
-    right: 0;
-    background: white;
-    flex-direction: column;
-    padding: 1.5rem;
-    gap: 1.25rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-    border-bottom: 1px solid #eee;
-  }
-
-  .main-nav.active {
-    display: flex;
-  }
-
-  .nav-portal {
-    text-align: center;
-  }
-
-  .hero {
-    padding: 3.5rem 0 3rem;
-  }
-
-  .embed-wrapper {
-    min-height: 800px;
-  }
-
-  .rate {
-    flex-direction: column;
-    gap: 0.3rem;
-    text-align: center;
-  }
-
-  .thank-you-section {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 4rem 1.5rem;
-  }
-
-  .success-card {
-    max-width: 580px;
-    margin: 2rem auto 0;
-    text-align: center;
-  }
-
-  .success-icon {
-    background-color: #e8f0ec;
-    color: var(--primary);
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 32px;
-    margin: 0 auto 1.5rem auto;
-    font-weight: bold;
-  }
-
-  .info-highlight {
-    background: #eef5f2;
-    border-left: 4px solid var(--primary);
-    padding: 1.25rem;
-    border-radius: 8px;
-    text-align: left;
-    margin: 2rem 0;
-  }
-
-  .info-highlight p {
-    margin: 0;
-    font-size: 0.95rem;
-    color: var(--text);
-    line-height: 1.5;
-  }
 }
