@@ -7,13 +7,13 @@
   <title>Schedule a Visit | Hines Integrative Health</title>
   <meta name="description"
     content="Schedule a new patient or follow-up psychiatric appointment with Hines Integrative Health. Cash-pay care in the Pacific Northwest.">
-  <link rel="icon" href="assets/hinesintegrativehealth.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="/assets/hinesintegrativehealth.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
 </head>
 
 <body>
 
-  <div id="header-placeholder"></div>
+  {% include "header.html" %}
 
   <main>
     <section class="page-header">
@@ -23,7 +23,7 @@
           <div class="container">
             <div class="vertical-content-wrapper">
               <p style="text-align: center;">
-                <a href="services.html" style="color: var(--primary, #007bff); text-decoration: underline;">Click here
+                <a href="/services/" style="color: var(--primary, #007bff); text-decoration: underline;">Click here
                   to
                   view services and pricing</a>
               </p>
@@ -62,14 +62,12 @@
             </iframe>
           </div>
         </div>
-
       </div>
-
   </main>
 
-  <div id="footer-placeholder"></div>
+  {% include "footer.html" %}
 
-  <script src="script.js"></script>
+  <script src="/js/script.js"></script>
 </body>
 
 </html>

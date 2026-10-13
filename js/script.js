@@ -1,47 +1,4 @@
 // Shared JavaScript for Hines Integrative Health
-
-async function loadPartials() {
-  try {
-    const [header, footer] = await Promise.all([
-      fetch('partials/header.html').then(r => {
-        if (!r.ok) throw new Error('Header not found');
-        return r.text();
-      }),
-      fetch('partials/footer.html').then(r => {
-        if (!r.ok) throw new Error('Footer not found');
-        return r.text();
-      })
-    ]);
-
-    const headerEl = document.getElementById('header-placeholder');
-    const footerEl = document.getElementById('footer-placeholder');
-
-    if (headerEl) headerEl.innerHTML = header;
-    if (footerEl) footerEl.innerHTML = footer;
-
-    // Mobile menu toggle
-    const toggle = document.getElementById('menuToggle');
-    const nav = document.getElementById('mainNav');
-
-    if (toggle && nav) {
-      toggle.addEventListener('click', () => {
-        const isOpen = nav.classList.toggle('active');
-        toggle.setAttribute('aria-expanded', isOpen);
-      });
-
-      // Close menu when a link is clicked (better mobile UX)
-      nav.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          nav.classList.remove('active');
-          toggle.setAttribute('aria-expanded', 'false');
-        });
-      });
-    }
-  } catch (error) {
-    console.error('Error loading partials:', error);
-  }
-}
-
 function loadCharmBot() {
   window.charmbot = window.charmbot || {};
   window.charmbot.domain = "https://ehr.charmtracker.com";
@@ -66,6 +23,10 @@ document.addEventListener('DOMContentLoaded', function () {
   const revealBtn = document.getElementById('reveal-calendar-btn');
   const gatewayBox = document.getElementById('calendar-gateway-box');
   const calendarEmbed = document.getElementById('live-calendar-embed');
+  const feedbackBanner = document.getElementById('feedback-trigger-btn');
+  const feedbackActionBtn = document.getElementById('feedback-inner-action-btn');
+  const feedbackModal = document.getElementById('feedback-modal');
+  const closeModalBtn = document.getElementById('close-modal-btn');
 
   if (revealBtn && gatewayBox && calendarEmbed) {
     revealBtn.addEventListener('click', function () {
@@ -78,14 +39,34 @@ document.addEventListener('DOMContentLoaded', function () {
          gtag('event', 'conversion', { 'send_to': 'AW-XXXXXX/YYYYY' });
          ================================================================= */
 
-      // 1. Hide the pre-screening button box completely
       gatewayBox.style.display = 'none';
-
-      // 2. Unhide your live Charm EHR widget smoothly on the page layout
       calendarEmbed.style.display = 'block';
-
-      // 3. Smooth scroll down slightly to focus on the newly opened calendar frame
       calendarEmbed.scrollIntoView({ behavior: 'smooth' });
+
+      if (feedbackBanner) {
+        console.log('Executing visibility flip to block...');
+        feedbackBanner.style.display = 'block';
+      }
+
     });
   }
+  if (feedbackActionBtn && feedbackModal) {
+    feedbackActionBtn.addEventListener('click', () => {
+      feedbackModal.style.display = 'flex';
+    });
+  }
+
+  // Handle closing the popup modal via X button
+  if (closeModalBtn && feedbackModal) {
+    closeModalBtn.addEventListener('click', () => {
+      feedbackModal.style.display = 'none';
+    });
+  }
+
+  // Close the popup window dynamically if they click out into the dark overlay margins
+  window.addEventListener('click', (e) => {
+    if (feedbackModal && e.target === feedbackModal) {
+      feedbackModal.style.display = 'none';
+    }
+  });
 });
