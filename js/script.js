@@ -1,4 +1,3 @@
-// Shared JavaScript for Hines Integrative Health
 function loadCharmBot() {
   window.charmbot = window.charmbot || {};
   window.charmbot.domain = "https://ehr.charmtracker.com";
@@ -10,14 +9,10 @@ function loadCharmBot() {
   var d = document; var s = d.createElement("script"); s.type = "text/javascript"; s.defer = true; s.src = "https://ehr.charmtracker.com/charmbot.do?method=startBot&client_id=ad5573370f326a1aae2fd0b821bad83da6164784ca0a7cf0a8262a6e6c2edd6cdc5c0bffce66a89b"; d.getElementsByTagName("head")[0].appendChild(s);
 }
 
-// Run when the DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-  loadCharmBot();
-});
+// document.addEventListener('DOMContentLoaded', () => {
+//   loadCharmBot();
+// });
 
-/* =========================================================================
-   Hines Integrative Health - Calendar Unhide & Conversion Tracker
-   ========================================================================= */
 document.addEventListener('DOMContentLoaded', function () {
   const revealBtn = document.getElementById('reveal-calendar-btn');
   const gatewayBox = document.getElementById('calendar-gateway-box');
@@ -27,6 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const feedbackModal = document.getElementById('feedback-modal');
   const closeModalBtn = document.getElementById('close-modal-btn');
   const closeBannerBtn = document.getElementById('close-banner-btn');
+  loadCharmBot();
 
   const FeedbackController = {
     isBannerTriggered: false,
@@ -61,48 +57,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
   };
-
-  // document.addEventListener('click', function (event) {
-
-  //   // 1. Handle the Widget Reveal Button click
-  //   //const revealBtn = event.target.closest('#revealBtn'); // Adjust selector if it uses a class
-  //   if (revealBtn) {
-  //     event.preventDefault(); // Prevents silent page refreshes/form submissions
-  //     console.log('User revealed the calendar widget.');
-
-  //     // const gatewayBox = document.getElementById('gatewayBox');
-  //     // const calendarEmbed = document.getElementById('calendarEmbed');
-
-  //     if (gatewayBox) gatewayBox.style.display = 'none';
-  //     if (calendarEmbed) {
-  //       calendarEmbed.style.display = 'block';
-  //       calendarEmbed.scrollIntoView({ behavior: 'smooth' });
-  //     }
-
-  //     // Fire the banner immediately for your current testing layout
-  //     FeedbackController.show();
-  //     return; // Stop processing this click frame
-  //   }
-
-  //   // 2. Handle the Charm Bot Floating Launcher click
-  //   const charmBot = document.getElementById('charm_bot_view');
-  //   if (charmBot) {
-  //     console.log('User launched the Charm Bot. Queueing banner delay...');
-
-  //     // Smooth 45-second delay before firing the central controller
-  //     setTimeout(() => {
-  //       FeedbackController.show();
-  //     }, 45000);
-  //     return;
-  //   }
-
-  //   // 3. Handle the Close Banner (&times;) Button click
-  //   if (event.target.matches('#close-banner-btn')) {
-  //     FeedbackController.hide();
-  //     return;
-  //   }
-  // }, true); // "True" ensures event capturing to override third-party widget blocks
-
 
   if (revealBtn && gatewayBox && calendarEmbed) {
     revealBtn.addEventListener('click', function () {
@@ -141,10 +95,48 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // window.addEventListener('click', (e) => {
-  //   if (feedbackModal && e.target === feedbackModal) {
-  //     console.log("Let us Know button clicked")
-  //     FeedbackController.openModal();
-  //   }
-  // });
+
+  let isCharmListenerAttached = false;
+
+  const charmWidgetObserver = new MutationObserver(function (mutations, observer) {
+    for (const mutation of mutations) {
+      if (mutation.type !== 'childList') continue;
+
+      const charmBotElement = document.querySelector(
+        '[class*="charm"], [id*="charm"], #charm_bot_container, .charm-assist-bot, #charmbot_view'
+      );
+
+      if (charmBotElement && !isCharmListenerAttached) {
+        console.log('Charm scheduling bot launcher successfully detected in DOM.');
+        isCharmListenerAttached = true;
+
+        charmBotElement.addEventListener('click', function () {
+          console.log('Patient expanded the Charm scheduling chat assistant. Initializing fallback delay...');
+
+          setTimeout(function () {
+            FeedbackController.show();
+          }, 45000);
+        }, { once: true, capture: true });
+
+        observer.disconnect();
+        break;
+      }
+    }
+  });
+
+  charmWidgetObserver.observe(document.body, {
+    childList: true,
+    subtree: true
+  });
+
+  document.addEventListener('click', function (event) {
+    if (event.target.closest('#close-banner-btn')) {
+      // If they manually close the banner, reset the controller state so the bot can trigger it again later
+      if (window.FeedbackController) {
+        window.FeedbackController.isBannerTriggered = false;
+      }
+      console.log('Global State Reset: Banner can now be re-triggered by the bot if needed.');
+    }
+  });
+
 });
