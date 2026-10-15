@@ -9,10 +9,6 @@ function loadCharmBot() {
   var d = document; var s = d.createElement("script"); s.type = "text/javascript"; s.defer = true; s.src = "https://ehr.charmtracker.com/charmbot.do?method=startBot&client_id=ad5573370f326a1aae2fd0b821bad83da6164784ca0a7cf0a8262a6e6c2edd6cdc5c0bffce66a89b"; d.getElementsByTagName("head")[0].appendChild(s);
 }
 
-// document.addEventListener('DOMContentLoaded', () => {
-//   loadCharmBot();
-// });
-
 document.addEventListener('DOMContentLoaded', function () {
   const revealBtn = document.getElementById('reveal-calendar-btn');
   const gatewayBox = document.getElementById('calendar-gateway-box');
