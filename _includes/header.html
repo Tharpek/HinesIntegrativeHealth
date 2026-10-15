@@ -1,25 +1,62 @@
-<header class="site-header">
-  <div class="container header-inner">
-    <a href="/" class="logo">
-      <img src="/assets/hinesintegrativehealth.jpg"
-        alt="Hines Integrative Health – Psychiatric Care in the Pacific Northwest" width="200" height="90">
-    </a>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <img src="/assets/hinesintegrativehealth.jpg"
+          alt="Hines Integrative Health – Psychiatric Care in the Pacific Northwest" width="200" height="90">
+      </a>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-      <span></span>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="/">Home</a>
+        <a href="/schedule/">Schedule a Visit</a>
+        <a href="/faq/">FAQ</a>
+        <a href="https://phr.charmtracker.com/login.sas?FACILITY_ID=6da761489431a97423b8eac0e2d4faf358f974685c61052298ee2e5ce9d5cc8ac81b440bc8a53a00"
+          target="_blank" rel="noopener noreferrer">Patient Portal</a>
+        <a href="/services/">Services</a>
+        <a href="/contact/">Contact</a>
+        <a href="/bio/">Bio</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="feedback-trigger-btn" style="display: none;">
+    <span>
+      🏃‍♂️ Suggestions for appointment date/time, supported states, services, or insurance options?
+    </span>
+    <button id="feedback-inner-action-btn" type="button">
+      Let Us Know
     </button>
-
-    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="/schedule/">Schedule a Visit</a>
-      <a href="/faq/">FAQ</a>
-      <a href="https://phr.charmtracker.com/login.sas?FACILITY_ID=6da761489431a97423b8eac0e2d4faf358f974685c61052298ee2e5ce9d5cc8ac81b440bc8a53a00"
-        target="_blank" rel="noopener noreferrer">Patient Portal</a>
-      <a href="/services/">Services</a>
-      <a href="/contact/">Contact</a>
-      <a href="/bio/">Bio</a>
-    </nav>
+    <button id="close-banner-btn" type="button" aria-label="Close feedback notice">
+      &times;
+    </button>
   </div>
-</header>
+
+  <div id="feedback-modal">
+    <div class="modal-content-box">
+      <button id="close-modal-btn" type="button" aria-label="Close form view">&times;</button>
+
+      <h3>We'd love to help!</h3>
+      <p class="intro-text">
+        If our current availability, services, state coverage, or cash-pay structure doesn't meet your needs, please let
+        us know below.
+      </p>
+
+      <p class="privacy-notice">
+        <strong>Privacy Note:</strong> Please do NOT submit specific medical symptoms or personal health histories
+        through this operational feedback form.
+      </p>
+
+      <div class="iframe-container">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSeTREc6JyaGfxBvqig6cm-pwBUIO74VlXy90jBkcUSrqFIhew/viewform?usp=dialog"
+          width="100%" height="480" frameborder="0" marginheight="0" marginwidth="0">Loading form…</iframe>
+      </div>
+    </div>
+  </div>
+</body>
