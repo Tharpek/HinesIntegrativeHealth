@@ -796,3 +796,90 @@ body.has-feedback-banner .site-header {
   border: none;
   display: block;
 }
+
+/* 1. THE GRID LAYOUT CONTAINER */
+.contact-grid {
+  display: grid;
+  /* Automatically places cards side-by-side if there is room, or wraps them if tight */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  /* This creates the beautiful open space BETWEEN your two cards */
+  margin: 40px auto;
+  /* Generates space above and below the entire section */
+  max-width: 1000px;
+  /* Keeps the cards from stretching too wide on massive monitors */
+  padding: 0 20px;
+  /* Keeps cards from touching the physical screen glass edges */
+  box-sizing: border-box;
+}
+
+/* 2. THE CONTACT CARDS STYLING */
+.contact-card {
+  background: #ffffff;
+  /* Clean white card background */
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  /* Soft, premium border outline */
+  border-radius: 12px;
+  /* Smooth rounded corners matching modern UI layout trends */
+  padding: 24px;
+  /* Generates luxurious internal breathing room for your text */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+  /* Subtle depth shadow so they look elevated */
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Card Headers */
+.contact-card h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 1.35rem;
+  color: #111111;
+  font-weight: 600;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.03);
+  /* Understates the heading with a clean line */
+  padding-bottom: 8px;
+}
+
+/* Card Paragraph Text */
+.contact-card p {
+  margin: 0;
+  line-height: 1.6;
+  /* Boosts text line height so it's incredibly readable for patients */
+  color: #333333;
+}
+
+/* Inline Links Inside the Sentences */
+.contact-card p a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+/* Specific styling for the Scheduling text link */
+.contact-card p a.cta-link-text {
+  color: #0076d6;
+  /* Your signature brand action blue */
+}
+
+/* Specific styling for the Patient Portal text link */
+.contact-card p a.external-button {
+  color: #555555;
+  /* Neutral slate gray */
+}
+
+/* 3. MOBILE TUNING */
+@media (max-width: 768px) {
+  .contact-grid {
+    gap: 24px;
+    /* Slightly tightens the gap between stacked elements on phone screens */
+    margin: 24px auto;
+  }
+
+  .contact-card {
+    padding: 20px;
+    /* Slightly reduces internal padding so you don't lose valuable screen width */
+  }
+}

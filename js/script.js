@@ -4,7 +4,7 @@ function loadCharmBot() {
   window.charmbot.theme = "greentheme";
   window.charmbot.description = "Welcome !";
   window.charmbot.introduction = "I am your virtual appointment bot to assist you in booking appointment.";
-  window.charmbot.info = "Hello! To book an appointment, Click here.";
+  window.charmbot.info = "Book an Appointment Here";
 
   var d = document; var s = d.createElement("script"); s.type = "text/javascript"; s.defer = true; s.src = "https://ehr.charmtracker.com/charmbot.do?method=startBot&client_id=ad5573370f326a1aae2fd0b821bad83da6164784ca0a7cf0a8262a6e6c2edd6cdc5c0bffce66a89b"; d.getElementsByTagName("head")[0].appendChild(s);
 }
