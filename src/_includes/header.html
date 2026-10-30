@@ -1,0 +1,37 @@
+{# Services dropdown is "current" on any of its three pages #}
+{% set inServices = page.url in ['/services/', '/integrative-memberships/', '/psychotherapy-memberships/'] %}
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <img src="/assets/hinesintegrativehealth.jpg" alt="Hines Integrative Health" width="200" height="90">
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a href="/"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+
+      <div class="nav-dropdown">
+        <button class="dropdown-toggle{% if inServices %} is-current{% endif %}" type="button" aria-expanded="false" aria-controls="services-menu">
+          Services <span class="arrow" aria-hidden="true">▾</span>
+        </button>
+        <div class="dropdown-menu" id="services-menu">
+          <a href="/services/"{% if page.url == '/services/' %} aria-current="page"{% endif %}>A La Carte Services</a>
+          <a href="/integrative-memberships/"{% if page.url == '/integrative-memberships/' %} aria-current="page"{% endif %}>Integrative Memberships</a>
+          <a href="/psychotherapy-memberships/"{% if page.url == '/psychotherapy-memberships/' %} aria-current="page"{% endif %}>Psychotherapy Memberships</a>
+        </div>
+      </div>
+
+      <a href="/contact/"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+      <a href="/faq/"{% if page.url == '/faq/' %} aria-current="page"{% endif %}>FAQ</a>
+      <a href="/bio/"{% if page.url == '/bio/' %} aria-current="page"{% endif %}>Bio</a>
+      <a href="/schedule/" class="cta-link"{% if page.url == '/schedule/' %} aria-current="page"{% endif %}>Schedule a Visit</a>
+      <a href="https://phr.charmtracker.com/login.sas?FACILITY_ID=6da761489431a97423b8eac0e2d4faf358f974685c61052298ee2e5ce9d5cc8ac81b440bc8a53a00"
+        class="external-button" target="_blank" rel="noopener noreferrer">Patient Portal</a>
+    </nav>
+  </div>
+</header>
