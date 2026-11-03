@@ -119,8 +119,8 @@ h2 { margin-bottom: 1rem; }
 }
 
 .logo { display: block; flex-shrink: 0; }
-.logo img { display: block; height: 44px; width: auto; }
-@media (min-width: 769px) { .logo img { height: 50px; } }
+.logo img { display: block; height: 54px; width: auto; }
+@media (min-width: 769px) { .logo img { height: 72px; } }
 
 /* Hamburger (shown on mobile only, and only when JS is running) */
 .menu-toggle {
@@ -320,7 +320,7 @@ a.external-button::after { content: "↗"; font-size: 0.8em; margin-left: 0.2em;
 }
 
 .footer-logo { margin-bottom: 1.5rem; }
-.footer-logo img { display: block; height: 60px; margin-inline: auto; opacity: 0.9; width: auto; }
+.footer-logo img { display: block; height: 110px; margin-inline: auto; opacity: 0.9; width: auto; }
 
 .footer-links {
   display: flex;
